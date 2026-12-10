@@ -1,4 +1,7 @@
 import { useRef, useState } from "react";
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
 import {
   LogoReact,
   LogoTypeScript,
@@ -248,7 +251,7 @@ export function Main() {
 
               <nav className="projectsLinks">
                 <div>
-                  <a href="https://github.com/cristobalceppi25/supermercado-ecommerce" rel="noopener" target="_blank">GitHub</a>
+                  <a href="https://github.com/cristobalceppi25/apiTestingAutomationLabs" rel="noopener" target="_blank">GitHub</a>
                 </div>
               </nav>
             </article>
