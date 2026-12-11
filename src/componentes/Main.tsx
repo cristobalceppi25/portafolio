@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
@@ -25,57 +26,99 @@ import {
   ArrowLeft,
   LogoPostman,
   LogoSQL,
-  LogoPlaywright
+  LogoPlaywright,
+  LogoZoom,
+  XIcon,
+  LogoJira,
+  LogoXrayJira
 } from "./Icons"
 export function Main() {
 
-  const certificateRef = useRef<HTMLDialogElement>(null);
-  const APIQARef = useRef<HTMLDialogElement>(null);
-  const QARef = useRef<HTMLDialogElement>(null);
-  const [certificate, setCertificate] = useState("");
-  const [indexAPIQA, setIndexAPIQA] = useState(0);
-  const [indexQA, setIndexQA] = useState(0);
+  const certificateRef = useRef<HTMLDialogElement>(null)
+  const APIQARef = useRef<HTMLDialogElement>(null)
+  const QARef = useRef<HTMLDialogElement>(null)
+  const [certificate, setCertificate] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
+  const [indexAPIQA, setIndexAPIQA] = useState(0)
+  const [indexQA, setIndexQA] = useState(0)
 
 
   const openISTQB = () => {
-    setCertificate("img/certificado_ISTQB.jpg");
+    setCertificate({
+      src: "img/certificado_ISTQB.webp",
+      alt: "Certificado ISTQB Certified Tester Foundation Level (CTFL)"
+    });
+
     certificateRef.current?.showModal();
-  };
+  }
 
   const openEnglish = () => {
-    setCertificate("img/certificado_inglés.jpg");
-    certificateRef.current?.showModal();
-  };
+    setCertificate({
+      src: "img/certificado_inglés.webp",
+      alt: "Certificado de inglés que acredita el nivel C2"
+    });
+
+    certificateRef.current?.showModal()
+  }
 
   const closeModalCertificate = () => {
     certificateRef.current?.close();
   }
 
-  const closeModalEcommerce = () => {
+  const closeModalProyectoQA = () => {
     APIQARef.current?.close();
   }
-  const closeModalQuiz = () => {
+  const closeModalProyectoAPI = () => {
     QARef.current?.close();
   }
 
-  const openCarruselImagenesEcommerce = () => {
+  const opencarruselImagenesProyectoAPI = () => {
     APIQARef.current?.showModal();
   }
 
   const opencarruselImagenesProyectoQA = () => {
     QARef.current?.showModal();
   }
+
+
+
   const carruselProyectoAPIQA = [
-    'img/pruebas_manuales_API.webp',
-    'img/Reporte_postman.webp',
-    'img/reporte_playwright_api.webp'
-  ]
+    {
+      src: "img/pruebas_manuales_API.webp",
+      alt: "Ejecución de 49 pruebas manuales pasadas y 1 fallida en XRay Jira.",
+      zoom: "40vh"
+    },
+    {
+      src: "img/Reporte_postman.webp",
+      alt: "Reporte de ejecución de pruebas de API mediante Postman.",
+      zoom: "55vh"
+    },
+    {
+      src: "img/reporte_playwright_api.webp",
+      alt: "Reporte de ejecución de las 51 pruebas automatizadas de API con Playwright.",
+      zoom: "50vh"
+    }
+  ];
 
   const carruselProyectoQA = [
-    'img/Reporte_Playwright.webp',
-    'img/Código.webp',
-    'img/Pruebas_manuales.webp'
-  ]
+    {
+      src: "img/Reporte_Playwright.webp",
+      alt: "Reporte de ejecución de las 58 pruebas E2E de Playwright para el proyecto Automatización E2E en Automation Labs.",
+      zoom: "40vh"
+    },
+    {
+      src: "img/Código.webp",
+      alt: "Código de las pruebas automatizadas con Playwright para el proyecto Automatización E2E en Automation Labs.",
+      zoom: "55vh"
+    },
+    {
+      src: "img/Pruebas_manuales.webp",
+      alt: "Documentación de casos de prueba manuales del proyecto Automatización E2E en Automation Labs.",
+      zoom: "50vh"
+    }
+  ];
 
   const addIndexAPIQA = () => {
     setIndexAPIQA(indexAPIQA + 1)
@@ -95,14 +138,13 @@ export function Main() {
   }
 
 
-
   return (
     <main>
       <section className='aboutMe' id="aboutMe">
         <div className="aboutMeComplete">
           <div className='aboutMeLeft'>
             <div>
-              <h3 className="aboutMeProfession">QA & Testing | Automatización con Playwright · TypeScript · Postman</h3>
+              <p className="aboutMeProfession">QA & Testing | Automatización con Playwright · TypeScript · Postman</p>
               <h1 className="aboutMeName">Cristóbal Ceppi</h1>
             </div>
             <p className="aboutMeDescription">Soy profesional con formación en programación y experiencia en desarrollo web. Actualmente estoy enfocado en QA y Testing,
@@ -123,7 +165,7 @@ export function Main() {
           </div>
           <div className="aboutMeRight">
             <picture>
-              <img src="img/cristobaCeppi.jpg" alt="Imagen de Cristóbal Ceppi" width="508" height="662" />
+              <img src="img/cristobalCeppi.webp" alt="Imagen de Cristóbal Ceppi" width="508" height="662" fetchPriority="high" />
             </picture>
           </div>
         </div>
@@ -138,18 +180,41 @@ export function Main() {
             <article>
               <h3 className="projectName">Automatización E2E – Automation Labs</h3>
               <div className="projectImageContainer">
-                <button className={indexQA === 0 ? "carruselButtonDisabled" : "carruselButton"} onClick={restIndexQA}>
+                <button aria-label="Imagen anterior"
+                  className={indexQA === 0 ? "carruselButtonDisabled" : "carruselButton"}
+                  onClick={restIndexQA}>
                   <ArrowLeft />
                 </button>
-                <img src={carruselProyectoQA[indexQA]} alt="Imagen de Automatización de pruebas ecommerce" className="projectImage" onClick={opencarruselImagenesProyectoQA} />
-                <button className={indexQA === carruselProyectoQA.length - 1 ? "carruselButtonDisabled" : "carruselButton"} onClick={addIndexQA}>
+                <button
+                  aria-label="Ampliar imagen"
+                  className="buttonImage"
+                  onClick={opencarruselImagenesProyectoQA}
+                >
+                  <img
+                    src={carruselProyectoQA[indexQA].src}
+                    alt={carruselProyectoQA[indexQA].alt}
+                    className="projectImage"
+                    loading="lazy"
+                  />
+                  <span className="zoomChip" aria-hidden="true">
+                    <LogoZoom />
+                    Ampliar
+                  </span>
+                </button>
+                <button aria-label="Imagen siguiente"
+                  className={indexQA === carruselProyectoQA.length - 1 ? "carruselButtonDisabled" : "carruselButton"}
+                  onClick={addIndexQA}>
                   <ArrowRight />
                 </button>
               </div>
               <div className="carruselButtons">
                 {
                   carruselProyectoQA.map((_, imageIndex) => (
-                    <button key={imageIndex} onClick={() => setIndexQA(imageIndex)} className={imageIndex === indexQA ? "active" : "notActive"}>
+                    <button key={imageIndex}
+                      aria-label={`Ver imagen ${imageIndex + 1} de ${carruselProyectoQA.length}`}
+                      aria-current={imageIndex === indexQA ? "true" : undefined}
+                      onClick={() => setIndexQA(imageIndex)}
+                      className={imageIndex === indexQA ? "active" : "notActive"}>
                       <CircleButton />
                     </button>
                   ))
@@ -182,29 +247,46 @@ export function Main() {
                   </div>
                 </div>
               </div>
-              <nav className="projectsLinks">
-                <div>
-                  <a href="https://github.com/cristobalceppi25/proyectoAutomationLabs" rel="noopener" target="_blank">GitHub</a>
-                </div>
-              </nav>
+              <div className="projectsLinks">
+                <a href="https://github.com/cristobalceppi25/proyectoAutomationLabs" rel="noopener" target="_blank">GitHub</a>
+              </div>
             </article>
           </div>
           <div className="individualProject">
             <article>
               <h3 className="projectName">Automation Labs – API Testing</h3>
               <div className="projectImageContainer">
-                <button className={indexAPIQA === 0 ? "carruselButtonDisabled" : "carruselButton"} onClick={restAPIQA}>
+                <button aria-label="Imagen anterior" className={indexAPIQA === 0 ? "carruselButtonDisabled" : "carruselButton"} onClick={restAPIQA}>
                   <ArrowLeft />
                 </button>
-                <img src={carruselProyectoAPIQA[indexAPIQA]} alt="Imagen de Automatización de pruebas con Postman y Playwright" className="projectImage" onClick={openCarruselImagenesEcommerce} />
-                <button className={indexAPIQA === carruselProyectoAPIQA.length - 1 ? "carruselButtonDisabled" : "carruselButton"} onClick={addIndexAPIQA}>
+                <button
+                  aria-label="Ampliar imagen"
+                  className="buttonImage"
+                  onClick={opencarruselImagenesProyectoAPI}
+                >
+                  <img
+                    src={carruselProyectoAPIQA[indexAPIQA].src}
+                    alt={carruselProyectoAPIQA[indexAPIQA].alt}
+                    className="projectImage"
+                    loading="lazy"
+                  />
+                  <span className="zoomChip" aria-hidden="true">
+                    <LogoZoom />
+                    Ampliar
+                  </span>
+                </button>
+                <button aria-label="Imagen siguiente" className={indexAPIQA === carruselProyectoAPIQA.length - 1 ? "carruselButtonDisabled" : "carruselButton"} onClick={addIndexAPIQA}>
                   <ArrowRight />
                 </button>
               </div>
               <div className="carruselButtons">
                 {
                   carruselProyectoAPIQA.map((_, imageIndex) => (
-                    <button key={imageIndex} onClick={() => setIndexAPIQA(imageIndex)} className={imageIndex === indexAPIQA ? "active" : "notActive"}>
+                    <button key={imageIndex}
+                      aria-label={`Ver imagen ${imageIndex + 1} de ${carruselProyectoAPIQA.length}`}
+                      aria-current={imageIndex === indexQA ? "true" : undefined}
+                      onClick={() => setIndexAPIQA(imageIndex)}
+                      className={imageIndex === indexAPIQA ? "active" : "notActive"}>
                       <CircleButton />
                     </button>
                   ))
@@ -217,10 +299,11 @@ export function Main() {
                 <ul className="featuresList">
                   <li>Exploración y documentación de endpoints REST de los módulos de autenticación (Auth), usuarios (Users) y productos (Products).</li>
                   <li>Diseño y documentación de 51 casos de prueba funcionales, incluyendo escenarios positivos y negativos.</li>
-                  <li>Implementación y ejecución de los 51 casos de prueba mediante Postman y Playwright.</li>
-                  <li>Validación de códigos de estado HTTP, estructuras JSON, propiedades, tipos de datos, validaciones de entrada y manejo de errores</li>
+                  <li>Implementación y ejecución de los casos de prueba mediante Postman y Playwright.</li>
+                  <li>Validación de códigos de estado HTTP, estructuras JSON, propiedades, tipos de datos, validaciones de entrada y manejo de errores.</li>
                   <li>Automatización de pruebas de autenticación y gestión de tokens con Playwright y TypeScript.</li>
-                  <li>Conservación de evidencias de ejecución mediante capturas de pantalla y resultados de pruebas.</li>
+                  <li>Gestión del proyecto y seguimiento de defectos en Jira, utilizando Xray para documentar casos de prueba y registrar ejecuciones y resultados.</li>
+                  <li>Conservación de evidencias de ejecución mediante capturas de pantalla y reportes de Postman y Playwright.</li>
                 </ul>
               </div>
               <div className="features">
@@ -248,12 +331,24 @@ export function Main() {
                   </div>
                 </div>
               </div>
-
-              <nav className="projectsLinks">
+              <div className="projectSkills">
                 <div>
-                  <a href="https://github.com/cristobalceppi25/apiTestingAutomationLabs" rel="noopener" target="_blank">GitHub</a>
+                  <h4 className="projectFeature">Gestión de pruebas</h4>
                 </div>
-              </nav>
+                <div className="skillsList">
+                  <div>
+                    <LogoJira width={"3rem"} height={"3rem"} />
+                    <p className="projectIndividualSkills">Jira</p>
+                  </div>
+                  <div>
+                    <LogoXrayJira width={"3rem"} height={"3rem"} />
+                    <p className="projectIndividualSkills">Xray Jira</p>
+                  </div>
+                </div>
+              </div>
+              <div className="projectsLinks">
+                <a href="https://github.com/cristobalceppi25/apiTestingAutomationLabs" rel="noopener" target="_blank">GitHub</a>
+              </div>
             </article>
           </div>
         </div>
@@ -322,11 +417,17 @@ export function Main() {
               <div className="skillsList">
                 <div className="certificate">
                   <LogoCertificado width={"3rem"} height={"3rem"} />
-                  <a onClick={openISTQB}>ISTQB® Certified Tester Foundation Level (CTFL)</a>
+                  <button
+                    type="button"
+                    className="certificateLink"
+                    onClick={openISTQB}>ISTQB® Certified Tester Foundation Level (CTFL)
+                  </button>
                 </div>
               </div>
             </div>
           </div>
+
+
 
           <div>
             <div className="individualSkill">
@@ -336,6 +437,22 @@ export function Main() {
               <div className="individualLanguages">
                 <LogoSQL width={"3rem"} height={"3rem"} />
                 <p>SQL</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="individualSkill">
+            <div>
+              <h3 className="individualSkillTitle">Gestión de pruebas</h3>
+            </div>
+            <div className="skillsList">
+              <div className="individualLanguages">
+                <LogoJira width={"3rem"} height={"3rem"} />
+                <p>Jira</p>
+              </div>
+              <div className="individualLanguages">
+                <LogoXrayJira width={"3rem"} height={"3rem"} />
+                <p>Xray Jira</p>
               </div>
             </div>
           </div>
@@ -414,8 +531,6 @@ export function Main() {
             </div>
           </div>
 
-
-
           <div>
             <div className="individualSkill">
               <div>
@@ -428,36 +543,74 @@ export function Main() {
                 </div>
                 <div className="certificate">
                   <LogoIngles width={"3rem"} height={"3rem"} />
-                  <a onClick={openEnglish}>Inglés (C2)</a>
+                  <button onClick={openEnglish} type="button" className="certificateLink">Inglés (C2)</button>
                 </div>
               </div>
             </div>
           </div>
-
-
         </div>
       </section>
 
-      <dialog ref={certificateRef} className="dialog">
+      <dialog
+        ref={certificateRef}
+        className="dialog"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) certificateRef.current?.close();
+        }}
+      >
+
         <div className="dialogContent">
-          <img src={certificate}
-            alt="Certificado"
-            className="dialogImage" />
-          <button onClick={closeModalCertificate} className="dialogClose">X</button>
+          {certificate && (
+            <img
+              src={certificate.src}
+              alt={certificate.alt}
+              className="dialogImage"
+              loading="lazy"
+            />
+          )}
+
+          <button
+            onClick={closeModalCertificate}
+            className="dialogClose"
+            aria-label="Cerrar"
+          >
+            <XIcon />
+          </button>
         </div>
       </dialog>
 
-      <dialog ref={APIQARef} className="dialogCarrusel">
+      <dialog
+        ref={APIQARef}
+        className="dialogCarrusel"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) APIQARef.current?.close();
+        }}
+      >
         <div className="dialogContentCarrusel">
-          <img src={carruselProyectoAPIQA[indexAPIQA]}
-            alt="Imagenes Proyecto API QA"
-            className="dialogImageCarrusel" />
-          <button onClick={closeModalEcommerce} className="dialogCloseCarrusel">X</button>
+          <img
+            src={carruselProyectoAPIQA[indexAPIQA].src}
+            alt={carruselProyectoAPIQA[indexAPIQA].alt}
+            className="dialogImageCarrusel"
+            style={{ "--zoomH": carruselProyectoQA[indexQA].zoom } as CSSProperties}
+          />
+          <button
+            onClick={closeModalProyectoQA}
+            className="dialogCloseCarrusel"
+            aria-label="Cerrar"
+          >
+            <XIcon />
+          </button>
         </div>
+
         <div className="dialogCarruselButtons">
           {
             carruselProyectoAPIQA.map((_, imageIndex) => (
-              <button key={imageIndex} onClick={() => setIndexAPIQA(imageIndex)} className={imageIndex === indexAPIQA ? "dialogActive" : "notActive"}>
+              <button
+                key={imageIndex}
+                aria-label={`Ver imagen ${imageIndex + 1} de ${carruselProyectoAPIQA.length}`}
+                aria-current={imageIndex === indexAPIQA ? "true" : undefined}
+                onClick={() => setIndexAPIQA(imageIndex)}
+                className={imageIndex === indexAPIQA ? "dialogActive" : "notActive"}>
                 <CircleButton />
               </button>
             ))
@@ -465,17 +618,37 @@ export function Main() {
         </div>
       </dialog>
 
-      <dialog ref={QARef} className="dialogCarrusel">
+      <dialog
+        ref={QARef}
+        className="dialogCarrusel"
+        onClick={(e) => {
+          if (e.target === e.currentTarget) QARef.current?.close();
+        }}
+      >
         <div className="dialogContentCarrusel">
-          <img src={carruselProyectoQA[indexQA]}
-            alt="Imagenes Proyecto QA"
-            className="dialogImageCarrusel" />
-          <button onClick={closeModalQuiz} className="dialogCloseCarrusel">X</button>
+          <img
+            src={carruselProyectoQA[indexQA].src}
+            alt={carruselProyectoQA[indexQA].alt}
+            className="dialogImageCarrusel"
+            loading="lazy"
+          />
+          <button
+            onClick={closeModalProyectoAPI}
+            className="dialogCloseCarrusel"
+            aria-label="Cerrar"
+          >
+            <XIcon />
+          </button>
         </div>
         <div className="dialogCarruselButtons">
           {
             carruselProyectoQA.map((_, imageIndex) => (
-              <button key={imageIndex} onClick={() => setIndexQA(imageIndex)} className={imageIndex === indexQA ? "dialogActive" : "notActive"}>
+              <button
+                key={imageIndex}
+                aria-label={`Ver imagen ${imageIndex + 1} de ${carruselProyectoQA.length}`}
+                aria-current={imageIndex === indexQA ? "true" : undefined}
+                onClick={() => setIndexQA(imageIndex)}
+                className={imageIndex === indexQA ? "dialogActive" : "notActive"}>
                 <CircleButton />
               </button>
             ))
@@ -488,7 +661,7 @@ export function Main() {
         <p className="contextText">Actualmente busco oportunidades en el área de QA y Testing, donde pueda aplicar mis conocimientos de programación y testing, aportar al equipo y continuar desarrollándome profesionalmente.
           Si crees que mi perfil puede aportar a tu equipo, estaré encantado de conversar.</p>
         <div className="contactWrapper">
-          <a href="mailto:cristobalceppi@gmail.com" rel="noopener" target="_blank" >
+          <a href="mailto:cristobalceppi@gmail.com" rel="noopener" target="_blank" aria-label="" >
             <LogoEmail width={"1.5rem"} height={"1.5rem"} />
             cristobalceppi@gmail.com
           </a>
@@ -509,17 +682,29 @@ export function Main() {
             <div>
               <div className="footerSocials">
                 <div className="individualSocial">
-                  <a href="mailto:cristobalceppi@gmail.com" target="_blank" rel="noopener noreferrer">
+                  <a href="mailto:cristobalceppi@gmail.com"
+                    rel="noopener noreferrer"
+                    aria-label="Enviar correo electrónico a Cristóbal Ceppi"
+                  >
                     <LogoEmail width={"1.5rem"} height={"1.5rem"} />
                   </a>
                 </div>
                 <div className="individualSocial">
-                  <a href="https://www.linkedin.com/in/cristobalceppi/" target="_blank" rel="noopener noreferrer">
+                  <a href="https://www.linkedin.com/in/cristobalceppi/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visitar perfil de LinkedIn de Cristóbal Ceppi (abre en una nueva pestaña)"
+                  >
                     <LogoLinkedIn width={"1.5rem"} height={"1.5rem"} />
                   </a>
                 </div>
                 <div className="individualSocial">
-                  <a href="https://github.com/cristobalceppi25" target="_blank" rel="noopener noreferrer">
+                  <a
+                    href="https://github.com/cristobalceppi25"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visitar perfil de GitHub de Cristóbal Ceppi (abre en una nueva pestaña)"
+                  >
                     <LogoGitHub width={"1.5rem"} height={"1.5rem"} />
                   </a>
                 </div>
