@@ -230,6 +230,7 @@ export function Main() {
                   <li>Cobertura de los flujos de registro, autenticación, filtros de productos, carrito de compras y checkout.</li>
                   <li>Identificación y documentación de defectos durante la ejecución de las pruebas.</li>
                   <li>Conservación de evidencias mediante capturas de pantalla, reportes de Playwright y trazas.</li>
+                  <li>Gestión de casos de prueba, Test Sets, Test Plans y ejecuciones mediante Jira y Xray, incluyendo el seguimiento de defectos.</li>
                 </ul>
               </div>
               <div className="projectSkills">
@@ -244,6 +245,21 @@ export function Main() {
                   <div>
                     <LogoTypeScript width={"3rem"} height={"3rem"} />
                     <p className="projectIndividualSkills">TypeScript</p>
+                  </div>
+                </div>
+              </div>
+              <div className="projectSkills">
+                <div>
+                  <h4 className="projectFeature">Gestión de pruebas</h4>
+                </div>
+                <div className="skillsList">
+                  <div>
+                    <LogoJira width={"3rem"} height={"3rem"} />
+                    <p className="projectIndividualSkills">Jira</p>
+                  </div>
+                  <div>
+                    <LogoXrayJira width={"3rem"} height={"3rem"} />
+                    <p className="projectIndividualSkills">Xray Jira</p>
                   </div>
                 </div>
               </div>
